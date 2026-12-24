@@ -16,6 +16,7 @@ require_once __DIR__ . '/inc/author-profile.php';
 require_once __DIR__ . '/inc/social.php';
 require_once __DIR__ . '/inc/avatars.php';
 require_once __DIR__ . '/inc/post-avatars.php';
+require_once __DIR__ . '/inc/redirects.php';
 
 /** Public ownership proof supplied by Impact; this does not load a tracker. */
 function tacobout_impact_site_verification() {
