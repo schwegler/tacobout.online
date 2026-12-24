@@ -42,6 +42,8 @@ body .tacobout-magazine-grid.tacobout-grid-with-sidebar {
 	background: var(--taco-surface);
 	box-shadow: 0 5px 24px rgb(0 0 0 / 5%);
 }
+.tacobout-sidebar-banner { text-align: center; }
+.tacobout-sidebar-banner img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 .tacobout-discovery-section h3 { font-size: 1.05rem; font-weight: 700; line-height: 1.3; letter-spacing: -.03em; margin: 0; }
 .tacobout-sidebar-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .tacobout-sidebar-heading h3 { display: inline-flex; align-items: center; gap: 6px; }

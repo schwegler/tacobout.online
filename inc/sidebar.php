@@ -187,10 +187,19 @@ function tacobout_review_section( $reviews ) {
 	return $html . '</ul></section>';
 }
 
-function tacobout_discovery_sidebar() {
+/** CJ affiliate banner; the markup is the network's tracking code, kept verbatim. Shown only in the homepage sidebar. */
+function tacobout_sidebar_banner() {
+	return '<section class="tacobout-discovery-section tacobout-sidebar-banner"><a href="https://www.jdoqocy.com/click-101968720-17303386" target="_top">' . "\n" . '<img src="https://www.awltovhc.com/image-101968720-17303386" width="300" height="600" alt="" border="0"/></a></section>';
+}
+
+function tacobout_discovery_sidebar( $homepage = false ) {
 	$html = '<aside class="tacobout-discovery-sidebar" aria-label="' . esc_attr__( 'Explore more', 'tacobout' ) . '">';
 	$html .= '<div data-tacobout-reviews="' . esc_url( rest_url( 'tacobout/v1/reviews' ) ) . '" hidden></div>';
-	return $html . tacobout_trending_shortcode() . '<a class="tacobout-playground" href="https://infopages.pages.dev/"><span><strong>' . esc_html__( 'HTML Playground', 'tacobout' ) . '</strong><span class="tacobout-sidebar-meta">' . esc_html__( 'A few experiments on InfoPages', 'tacobout' ) . '</span></span>' . tacobout_sidebar_arrow() . '</a></aside>';
+	$html .= tacobout_trending_shortcode() . '<a class="tacobout-playground" href="https://infopages.pages.dev/"><span><strong>' . esc_html__( 'HTML Playground', 'tacobout' ) . '</strong><span class="tacobout-sidebar-meta">' . esc_html__( 'A few experiments on InfoPages', 'tacobout' ) . '</span></span>' . tacobout_sidebar_arrow() . '</a>';
+	if ( true === $homepage ) {
+		$html .= tacobout_sidebar_banner();
+	}
+	return $html . '</aside>';
 }
 
 /** Keep the sidebar inside the list so masonry can fill around and below it. */
@@ -200,7 +209,7 @@ function tacobout_grid_sidebar( $content, $block ) {
 	}
 	$content = preg_replace( '/(<ul\b[^>]*class=")[^"]*\K(?=")/', ' tacobout-grid-with-sidebar', $content, 1 );
 	$position = strrpos( $content, '</ul>' );
-	return substr_replace( $content, '<li class="tacobout-grid-sidebar">' . tacobout_discovery_sidebar() . '</li>', $position, 0 );
+	return substr_replace( $content, '<li class="tacobout-grid-sidebar">' . tacobout_discovery_sidebar( true ) . '</li>', $position, 0 );
 }
 add_filter( 'render_block_core/post-template', 'tacobout_grid_sidebar', 20, 2 );
 add_action( 'init', function () {
