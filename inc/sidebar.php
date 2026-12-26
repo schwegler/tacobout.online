@@ -189,6 +189,9 @@ function tacobout_review_section( $reviews ) {
 
 /** CJ affiliate banner; the markup is the network's tracking code, kept verbatim. Shown only in the homepage sidebar. */
 function tacobout_sidebar_banner() {
+	if ( function_exists( 'tacobout_ads_enabled' ) && ! tacobout_ads_enabled() ) {
+		return '';
+	}
 	return '<section class="tacobout-discovery-section tacobout-sidebar-banner"><a href="https://www.jdoqocy.com/click-101968720-17303386" target="_top">' . "\n" . '<img src="https://www.awltovhc.com/image-101968720-17303386" width="300" height="600" alt="" border="0"/></a></section>';
 }
 

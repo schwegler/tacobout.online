@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/inc/assets.php';
 require_once __DIR__ . '/inc/updates.php';
 require_once __DIR__ . '/inc/trove.php';
+require_once __DIR__ . '/inc/banners.php';
 require_once __DIR__ . '/inc/sidebar.php';
 require_once __DIR__ . '/inc/editorial.php';
 require_once __DIR__ . '/inc/author-profile.php';
