@@ -133,6 +133,7 @@ class SidebarTest extends \PHPUnit\Framework\TestCase {
         \Brain\Monkey\Functions\expect('wp_safe_remote_get')->never();
         \Brain\Monkey\Functions\expect('get_option')->never();
         \Brain\Monkey\Functions\when('apply_filters')->justReturn(true);
+        \Brain\Monkey\Functions\when('esc_attr')->returnArg();
         \Brain\Monkey\Functions\when('shortcode_atts')->alias(fn($pairs, $atts) => array_merge($pairs, array_intersect_key((array) $atts, $pairs)));
         $html = tacobout_discovery_sidebar();
         $this->assertStringContainsString('data-tacobout-reviews="https://example.com/wp-json/tacobout/v1/reviews" hidden', $html);
