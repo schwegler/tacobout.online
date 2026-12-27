@@ -195,6 +195,15 @@ function tacobout_sidebar_banner() {
 	return '<section class="tacobout-discovery-section tacobout-sidebar-banner"><a href="https://www.jdoqocy.com/click-101968720-17303386" target="_top">' . "\n" . '<img src="https://www.awltovhc.com/image-101968720-17303386" width="300" height="600" alt="" border="0"/></a></section>';
 }
 
+/** Rotating banner from the shared pool in inc/banners.php, rendered as a discovery sidebar section. */
+function tacobout_sidebar_rotating_banner() {
+	if ( ! function_exists( 'tacobout_ads_enabled' ) || ! function_exists( 'tacobout_banner_shortcode' ) || ! tacobout_ads_enabled() ) {
+		return '';
+	}
+	$banner = tacobout_banner_shortcode( array() );
+	return '' === $banner ? '' : '<section class="tacobout-discovery-section tacobout-sidebar-banner tacobout-sidebar-banner-rotating">' . $banner . '</section>';
+}
+
 function tacobout_discovery_sidebar( $homepage = false ) {
 	$html = '<aside class="tacobout-discovery-sidebar" aria-label="' . esc_attr__( 'Explore more', 'tacobout' ) . '">';
 	$html .= '<div data-tacobout-reviews="' . esc_url( rest_url( 'tacobout/v1/reviews' ) ) . '" hidden></div>';
@@ -202,6 +211,7 @@ function tacobout_discovery_sidebar( $homepage = false ) {
 	if ( true === $homepage ) {
 		$html .= tacobout_sidebar_banner();
 	}
+	$html .= tacobout_sidebar_rotating_banner();
 	return $html . '</aside>';
 }
 

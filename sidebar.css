@@ -105,3 +105,6 @@ body .tacobout-magazine-grid.tacobout-grid-with-sidebar {
 	.tacobout-playground { transition: none; }
 	.tacobout-playground:hover { transform: none; }
 }
+/* End-of-article leaderboard: centered when it fits, scrollable when it does not. */
+.tacobout-banner-leaderboard { overflow-x: auto; }
+.tacobout-banner-leaderboard .tacobout-banner { width: 728px; max-width: none; margin: 0 auto; }
