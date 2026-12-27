@@ -132,9 +132,27 @@ class SidebarTest extends \PHPUnit\Framework\TestCase {
         \Brain\Monkey\Functions\expect('get_posts')->once()->andReturn([]);
         \Brain\Monkey\Functions\expect('wp_safe_remote_get')->never();
         \Brain\Monkey\Functions\expect('get_option')->never();
+        \Brain\Monkey\Functions\when('apply_filters')->justReturn(true);
+        \Brain\Monkey\Functions\when('esc_attr')->returnArg();
+        \Brain\Monkey\Functions\when('shortcode_atts')->alias(fn($pairs, $atts) => array_merge($pairs, array_intersect_key((array) $atts, $pairs)));
         $html = tacobout_discovery_sidebar();
         $this->assertStringContainsString('data-tacobout-reviews="https://example.com/wp-json/tacobout/v1/reviews" hidden', $html);
         $this->assertStringNotContainsString('tacobout-review-list', $html);
+    }
+
+    public function test_rotating_sidebar_banner_is_empty_when_the_ads_gate_is_closed() {
+        \Brain\Monkey\Functions\expect('apply_filters')->once()->with('tacobout_ads_enabled', true)->andReturn(false);
+        $this->assertSame('', tacobout_sidebar_rotating_banner());
+    }
+
+    public function test_rotating_sidebar_banner_renders_a_pool_creative_when_ads_are_enabled() {
+        \Brain\Monkey\Functions\when('esc_url')->returnArg();
+        \Brain\Monkey\Functions\when('esc_attr')->returnArg();
+        \Brain\Monkey\Functions\when('apply_filters')->justReturn(true);
+        \Brain\Monkey\Functions\when('shortcode_atts')->alias(fn($pairs, $atts) => array_merge($pairs, array_intersect_key((array) $atts, $pairs)));
+        $html = tacobout_sidebar_rotating_banner();
+        $this->assertStringContainsString('tacobout-sidebar-banner-rotating', $html);
+        $this->assertStringContainsString('click-101968720-', $html);
     }
 
 }
